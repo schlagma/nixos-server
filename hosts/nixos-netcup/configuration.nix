@@ -11,6 +11,7 @@
     ./nginx.nix
     ./authelia.nix
     ./dokuwiki.nix
+    ./crowdsec.nix
   ];
 
   sops.defaultSopsFile = ./secrets.yaml;
