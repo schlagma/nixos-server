@@ -10,6 +10,7 @@
     ./nextcloud.nix
     ./nginx.nix
     ./authelia.nix
+    ./dokuwiki.nix
   ];
 
   sops.defaultSopsFile = ./secrets.yaml;
