@@ -1,4 +1,4 @@
-{ ... }:
+{ config, ... }:
 
 {
   services.crowdsec = {
@@ -15,7 +15,7 @@
     ];
 
     settings = {
-      config.api.server.online_client.credentials_path = "/var/lib/crowdsec/online_api_credentials.yaml";
+      config.api.server.online_client.credentials_path = "${config.services.crowdsec.settings.config.config_paths.data_dir}/online_api_credentials.yaml";
 
       acquisitions = [
         {
