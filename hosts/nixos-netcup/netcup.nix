@@ -18,7 +18,7 @@ let
   ipv4Gateway = "152.53.84.1";
 
   # Our address out of the assigned /64.
-  ipv6Address = "2a0a:4cc0:c0:24b2::1/64";
+  ipv6Address = "2a0a:4cc0:c0:24b2::229/64";
   ipv6Gateway = "fe80::1";
 in
 {

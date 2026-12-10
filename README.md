@@ -21,6 +21,24 @@ nixos-install --flake github:schlagma/nixos-server#nixos-netcup --no-root-passwd
 
 ## Deploying changes
 
+`nix develop` provides `colmena`, `sops` and `ssh-to-age`.
+
 ```
-nixos-rebuild switch --flake .#nixos-netcup --target-host root@152.53.86.229
+nix develop
+colmena apply --on nixos-netcup
 ```
+
+## Secrets
+
+Secrets are encrypted with [sops-nix](https://github.com/Mic92/sops-nix), one
+file per host (`hosts/<host>/secrets.yaml`). The recipients are listed in
+`.sops.yaml`: my own age key and the age key derived from the host's SSH key.
+Edit with:
+
+```
+sops hosts/nixos-netcup/secrets.yaml
+```
+
+After reinstalling a host its SSH host key changes. Put the new key into
+`.sops.yaml` (`ssh-keyscan -t ed25519 <ip> | ssh-to-age`) and re-encrypt with
+`sops updatekeys hosts/<host>/secrets.yaml`.

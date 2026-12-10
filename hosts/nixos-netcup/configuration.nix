@@ -7,6 +7,7 @@
   imports = [
     ./hardware.nix
     ./netcup.nix
+    ./nextcloud.nix
   ];
 
   # The vServer has to be set to UEFI boot in the netcup SCP

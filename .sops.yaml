@@ -1,0 +1,10 @@
+keys:
+  - &marc age1ncc0ukuqyeq8uzcvy2x0cymykrmnhzymgk22kvt7dvz99prjsysqjxgz9g
+  # ssh-keyscan -t ed25519 152.53.86.229 | ssh-to-age
+  - &nixos-netcup age1j7mct2urm7edr50y8gp28kswnf0yr7guuczhelm7x6av99g0mguqjtu07v
+creation_rules:
+  - path_regex: hosts/nixos-netcup/secrets\.yaml$
+    key_groups:
+      - age:
+          - *marc
+          - *nixos-netcup
