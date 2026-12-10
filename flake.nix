@@ -1,7 +1,7 @@
 {
   description = "NixOS configuration of my servers";
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
   };
   outputs = { nixpkgs, ... }@inputs: {
 
