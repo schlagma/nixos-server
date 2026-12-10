@@ -24,10 +24,7 @@
     phpOptions."opcache.interned_strings_buffer" = "16";
   };
 
-  sops.secrets.nextcloud-secrets = {
-    sopsFile = ./secrets.yaml;
-    owner = "nextcloud";
-  };
+  sops.secrets.nextcloud-secrets.owner = "nextcloud";
 
   services.postgresql.package = pkgs.postgresql_18;
 

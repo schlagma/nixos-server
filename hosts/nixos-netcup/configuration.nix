@@ -9,7 +9,10 @@
     ./netcup.nix
     ./nextcloud.nix
     ./nginx.nix
+    ./authelia.nix
   ];
+
+  sops.defaultSopsFile = ./secrets.yaml;
 
   # The vServer has to be set to UEFI boot in the netcup SCP
   # ("Medien" -> "Boot-Optionen").
