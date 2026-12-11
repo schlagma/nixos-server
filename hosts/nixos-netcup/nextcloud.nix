@@ -36,6 +36,7 @@
       trusted_domains = [ "cloud.schlagma.de" ];
       default_phone_region = "DE";
       maintenance_window_start = 1;
+      serverid = 1;
       user_oidc = {
         use_pkce = true;
         # Authelia-Benutzer mit demselben Namen wie ein bestehender
