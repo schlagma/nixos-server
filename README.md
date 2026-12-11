@@ -21,12 +21,23 @@ nixos-install --flake github:schlagma/nixos-server#nixos-netcup --no-root-passwd
 
 ## Deploying changes
 
-`nix develop` provides `colmena`, `sops` and `ssh-to-age`.
+`nix develop` provides `colmena`, `sops`, `ssh-to-age` and the tools for `update-oci-images.sh`.
 
 ```
 nix develop
 colmena apply --on nixos-netcup
 ```
+
+## Updates
+
+- NixOS packages (including the Nextcloud apps): `nix flake update`
+- OCI container images, pinned by digest in `oci-images/<name>.json`:
+  `./update-oci-images.sh` inside `nix develop` moves every image to its
+  newest version tag, `./update-oci-images.sh <name> [tag]` a single one,
+  optionally to an exact tag. Review the diff, then deploy.
+
+The pinning scheme and script are taken from
+[ref-it/nixos-infra](https://github.com/ref-it/nixos-infra) (MIT).
 
 ## Secrets
 

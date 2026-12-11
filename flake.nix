@@ -44,6 +44,10 @@
           colmena.packages.x86_64-linux.colmena
           pkgs.sops
           pkgs.ssh-to-age
+          # update-oci-images.sh
+          pkgs.jq
+          pkgs.skopeo
+          pkgs.nix-prefetch-docker
         ];
       };
     };

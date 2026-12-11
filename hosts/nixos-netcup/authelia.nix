@@ -6,7 +6,29 @@ let
 
   # Authelia refuses to start with OIDC but without clients, so the OIDC
   # provider is switched on together with the first client.
-  oidcClients = [ ];
+  oidcClients = [
+    {
+      client_id = "nextcloud";
+      client_name = "Nextcloud";
+      # Wird beim Start über den Template-Filter aus der sops-Datei gelesen
+      client_secret = ''{{ secret "${secret "nextcloud-client-secret-digest"}" }}'';
+      public = false;
+      authorization_policy = "two_factor";
+      consent_mode = "implicit";
+      require_pkce = true;
+      pkce_challenge_method = "S256";
+      redirect_uris = [
+        "https://cloud.schlagenhauf.net/apps/user_oidc/code"
+        "https://cloud.schlagma.de/apps/user_oidc/code"
+      ];
+      scopes = [ "openid" "profile" "email" "groups" ];
+      response_types = [ "code" ];
+      grant_types = [ "authorization_code" ];
+      access_token_signed_response_alg = "none";
+      userinfo_signed_response_alg = "none";
+      token_endpoint_auth_method = "client_secret_basic";
+    }
+  ];
   oidc = oidcClients != [ ];
 in
 {
@@ -21,6 +43,9 @@ in
       oidcHmacSecretFile = secret "oidc-hmac-secret";
       oidcIssuerPrivateKeyFile = secret "oidc-issuer-private-key";
     };
+
+    # Für {{ secret "..." }} in den Client-Einstellungen
+    environmentVariables.X_AUTHELIA_CONFIG_FILTERS = "template";
 
     settings = {
       theme = "auto";
@@ -53,6 +78,7 @@ in
     "authelia/oidc-hmac-secret" = { };
     "authelia/oidc-issuer-private-key" = { };
     "authelia/users".owner = "authelia-main";
+    "authelia/nextcloud-client-secret-digest".owner = "authelia-main";
   };
 
   services.nginx.virtualHosts."auth.schlagenhauf.net" = {

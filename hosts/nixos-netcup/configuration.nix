@@ -11,6 +11,7 @@
     ./nginx.nix
     ./authelia.nix
     ./dokuwiki.nix
+    ./collabora.nix
     ./crowdsec.nix
   ];
 
