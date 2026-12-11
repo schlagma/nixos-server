@@ -48,5 +48,6 @@ in
   # Nach jedem Setup-Lauf die Collabora-Adresse in Nextcloud Office eintragen
   systemd.services.nextcloud-setup.script = lib.mkAfter ''
     ${config.services.nextcloud.occ}/bin/nextcloud-occ config:app:set richdocuments wopi_url --value=https://${host}
+    ${config.services.nextcloud.occ}/bin/nextcloud-occ config:app:set richdocuments wopi_allowlist --value=10.88.0.0/16
   '';
 }
