@@ -89,4 +89,16 @@ let
     };
 in
 # /var/www/schlagma.de selbst legt nginx.nix an
-lib.mkMerge (lib.mapAttrsToList mkWiki wikis)
+lib.mkMerge (
+  lib.mapAttrsToList mkWiki wikis
+  ++ [
+    {
+      # Alte Adresse, behält Pfad und Parameter
+      services.nginx.virtualHosts."wiki.schlagma.de" = {
+        forceSSL = true;
+        enableACME = true;
+        globalRedirect = "wiki.schlagenhauf.net";
+      };
+    }
+  ]
+)
