@@ -88,7 +88,5 @@ let
       };
     };
 in
-lib.mkMerge (
-  lib.mapAttrsToList mkWiki wikis
-  ++ [ { systemd.tmpfiles.rules = [ "d /var/www/schlagma.de 0755 root root -" ]; } ]
-)
+# /var/www/schlagma.de selbst legt nginx.nix an
+lib.mkMerge (lib.mapAttrsToList mkWiki wikis)
