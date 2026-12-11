@@ -32,6 +32,7 @@
 
     settings = {
       overwriteprotocol = "https";
+      "overwrite.cli.url" = "https://cloud.schlagenhauf.net";
       trusted_domains = [ "cloud.schlagma.de" ];
       default_phone_region = "DE";
       maintenance_window_start = 1;
@@ -63,6 +64,7 @@
   '';
 
   services.postgresql.package = pkgs.postgresql_18;
+  services.postgresql.settings.shared_buffers = "1GB";
 
   services.nginx.virtualHosts."cloud.schlagenhauf.net" = {
     serverAliases = [ "cloud.schlagma.de" ];
