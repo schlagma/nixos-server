@@ -32,6 +32,7 @@
 
     settings = {
       overwriteprotocol = "https";
+      trusted_domains = [ "cloud.schlagma.de" ];
       default_phone_region = "DE";
       maintenance_window_start = 1;
       user_oidc = {
@@ -64,6 +65,7 @@
   services.postgresql.package = pkgs.postgresql_18;
 
   services.nginx.virtualHosts."cloud.schlagenhauf.net" = {
+    serverAliases = [ "cloud.schlagma.de" ];
     forceSSL = true;
     enableACME = true;
   };
