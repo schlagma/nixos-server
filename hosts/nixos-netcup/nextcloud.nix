@@ -13,8 +13,6 @@
 
     secretFile = config.sops.secrets.nextcloud-secrets.path;
 
-    # Alle Apps, die nicht mit Nextcloud ausgeliefert werden, kommen aus
-    # nixpkgs und werden mit dem System aktualisiert. Der App Store ist aus.
     extraApps = {
       inherit (config.services.nextcloud.package.packages.apps)
         calendar
@@ -27,6 +25,8 @@
     };
     appstoreEnable = false;
 
+    notify_push.enable = true;
+
     configureRedis = true;
     maxUploadSize = "16G";
 
@@ -37,21 +37,32 @@
       default_phone_region = "DE";
       maintenance_window_start = 1;
       serverid = 1;
+      trusted_proxies = [ "127.0.0.1" "::1" "152.53.86.229" "2a0a:4cc0:c0:24b2::229" ];
       user_oidc = {
         use_pkce = true;
-        # Authelia-Benutzer mit demselben Namen wie ein bestehender
-        # Nextcloud-Benutzer melden sich als dieser an
         soft_auto_provision = true;
       };
     };
-    phpOptions."opcache.interned_strings_buffer" = "16";
+    phpOptions = {
+      "opcache.max_accelerated_files" = "32531";
+      "opcache.memory_consumption" = "256";
+      "opcache.interned_strings_buffer" = "32";
+      "opcache.revalidate_freq" = "60";
+    };
+    poolSettings = {
+      "pm" = "dynamic";
+      "pm.max_children" = "40";
+      "pm.start_servers" = "8";
+      "pm.min_spare_servers" = "4";
+      "pm.max_spare_servers" = "12";
+      "pm.max_requests" = "500";
+      "pm.status_path" = "/status";
+    };
   };
 
   sops.secrets.nextcloud-secrets.owner = "nextcloud";
   sops.secrets."authelia/nextcloud-client-secret".owner = "nextcloud";
 
-  # Anmeldung über Authelia (user_oidc), bei jedem Setup-Lauf eingetragen.
-  # Die Anmeldung mit Nextcloud-Passwort bleibt daneben möglich.
   systemd.services.nextcloud-setup.script = lib.mkAfter ''
     ${config.services.nextcloud.occ}/bin/nextcloud-occ user_oidc:provider Authelia \
       --clientid=nextcloud \
