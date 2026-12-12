@@ -36,9 +36,9 @@ let
       authorization_policy = "two_factor";
       consent_mode = "implicit";
       redirect_uris = [ "https://wiki.schlagenhauf.net/doku.php" ];
-      scopes = [ "openid" "profile" "email" "groups" ];
+      scopes = [ "openid" "offline_access" "profile" "email" "groups" ];
       response_types = [ "code" ];
-      grant_types = [ "authorization_code" ];
+      grant_types = [ "authorization_code" "refresh_token" ];
       access_token_signed_response_alg = "none";
       userinfo_signed_response_alg = "none";
       token_endpoint_auth_method = "client_secret_post";
