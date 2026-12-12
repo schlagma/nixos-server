@@ -28,6 +28,21 @@ let
       userinfo_signed_response_alg = "none";
       token_endpoint_auth_method = "client_secret_post";
     }
+    {
+      client_id = "dokuwiki";
+      client_name = "Wiki";
+      client_secret = ''{{ secret "${secret "dokuwiki-client-secret-digest"}" }}'';
+      public = false;
+      authorization_policy = "two_factor";
+      consent_mode = "implicit";
+      redirect_uris = [ "https://wiki.schlagenhauf.net/doku.php" ];
+      scopes = [ "openid" "profile" "email" "groups" ];
+      response_types = [ "code" ];
+      grant_types = [ "authorization_code" ];
+      access_token_signed_response_alg = "none";
+      userinfo_signed_response_alg = "none";
+      token_endpoint_auth_method = "client_secret_post";
+    }
   ];
   oidc = oidcClients != [ ];
 in
@@ -79,6 +94,7 @@ in
     "authelia/oidc-issuer-private-key" = { };
     "authelia/users".owner = "authelia-main";
     "authelia/nextcloud-client-secret-digest".owner = "authelia-main";
+    "authelia/dokuwiki-client-secret-digest".owner = "authelia-main";
   };
 
   services.nginx.virtualHosts."auth.schlagenhauf.net" = {
